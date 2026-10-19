@@ -1,0 +1,41 @@
+import { months } from './data';
+
+export type Stage = 'Input' | 'Proses' | 'Output';
+export type Indicator = {
+ id: string; stage: Stage; label: string; category: string; value: number; target: number;
+ unit: '%' | 'menit' | 'hari' | 'kali'; direction: 'min' | 'max'; system: boolean;
+ previous: number; definition: string; denominator: string; source: string; volume: string;
+ action: string; series: number[];
+};
+export const indicators: Indicator[] = [
+ {id:'bridging',stage:'Input',label:'Interoperabilitas & bridging',category:'Kesiapan integrasi',value:96.8,target:100,unit:'%',direction:'min',system:false,previous:94.2,definition:'FPKTP dengan SIM Fasyankes yang berhasil mengirimkan data rujukan ke sistem production; bukan hanya terhubung.',denominator:'1.000 FPKTP peserta uji coba dengan SIM Fasyankes.',source:'Log pengiriman SIM Fasyankes → production',volume:'968 berhasil · 32 belum berhasil',action:'Tindak lanjuti 32 FPKTP yang belum berhasil mengirim data production.',series:[72,76,79,82,85,88,90,92,94,95,96,96.8]},
+ {id:'tracking',stage:'Input',label:'End-to-end tracking rujukan',category:'Kelengkapan penelusuran',value:94.6,target:100,unit:'%',direction:'min',system:false,previous:92.1,definition:'Perjalanan rujukan yang dapat ditelusuri dari pembuatan rujukan di FPKTP hingga episode selesai atau rujuk balik tercatat. Titik akhir masih perlu validasi.',denominator:'100.000 episode rujukan eligible dalam ilustrasi; kriteria akhir perlu dikonfirmasi.',source:'Log transaksi dan episode pelayanan rujukan',volume:'94.600 terlacak · 5.400 tidak lengkap',action:'Periksa kelengkapan status akhir dan pencocokan identitas episode.',series:[78,80,82,83,85,87,89,90,91,92.1,93.7,94.6]},
+ {id:'uptime',stage:'Proses',label:'Uptime sistem rujukan',category:'Keandalan IT',value:99.4,target:99,unit:'%',direction:'min',system:true,previous:99.1,definition:'Persentase waktu server Kemenkes beroperasi tanpa gangguan pada periode pemantauan sistem nasional.',denominator:'44.640 menit pemantauan pada bulan ilustrasi.',source:'Monitoring infrastruktur Kemenkes',volume:'267,8 menit downtime · 12 insiden',action:'Pantau insiden berulang dan kontinuitas layanan nasional.',series:[98.7,99.1,99.2,98.9,99.3,99.2,99.4,99.1,99.3,99.2,99.1,99.4]},
+ {id:'mttr',stage:'Proses',label:'Mean Time to Recover',category:'Pemulihan IT',value:22.3,target:30,unit:'menit',direction:'max',system:true,previous:28.6,definition:'Rata-rata waktu dari gangguan terdeteksi hingga layanan pulih. Titik mulai dan pengecualian insiden perlu disepakati.',denominator:'12 insiden yang sudah dipulihkan; insiden terbuka tidak dihitung sebagai nol.',source:'Log insiden dan pemulihan aplikasi',volume:'12 insiden pulih · 267,8 menit pemulihan',action:'Investigasi insiden pemulihan di atas 30 menit.',series:[38,36,34,32,30,29,27,26,25,24,28.6,22.3]},
+ {id:'complaints',stage:'Proses',label:'Komplain selesai sesuai SLA',category:'Responsivitas IT',value:91.2,target:95,unit:'%',direction:'min',system:true,previous:89.4,definition:'Komplain sistem rujukan yang diselesaikan sesuai batas SLA tiket. Kebijakan waktu SLA per prioritas perlu divalidasi.',denominator:'500 komplain selesai yang telah dievaluasi SLA; 24 tiket terbuka dilaporkan terpisah.',source:'Sistem tiket dukungan IT',volume:'456 sesuai SLA · 44 terlambat · 24 terbuka',action:'Prioritaskan 24 tiket terbuka dan telaah 44 penyelesaian terlambat.',series:[80,82,84,83,85,86,87,88,89,90,89.4,91.2]},
+ {id:'service',stage:'Proses',label:'Ketepatan kelompok layanan',category:'Ketepatan rujukan',value:87.6,target:85,unit:'%',direction:'min',system:false,previous:86.1,definition:'Kesesuaian kelompok layanan fasilitas penerima dengan kebutuhan medis pasien pada kasus yang sudah mengakses pelayanan.',denominator:'10.000 kasus yang sudah mengakses layanan penerima dan selesai dievaluasi; bukan seluruh rujukan dibuat.',source:'Evaluasi pelayanan dan kelompok layanan rujukan',volume:'8.760 tepat dari 10.000 kasus dievaluasi',action:'Telaah kasus tidak tepat berdasarkan kebutuhan medis dan kelompok layanan.',series:[80,81,82,83,84,84.5,85,85.2,85.8,86,86.1,87.6]},
+ {id:'classification',stage:'Proses',label:'Ketepatan klasifikasi kemampuan',category:'Ketepatan rujukan',value:82.4,target:85,unit:'%',direction:'min',system:false,previous:80.8,definition:'Kesesuaian klasifikasi kemampuan pelayanan fasilitas penerima dengan kebutuhan medis pasien yang sudah mengakses layanan.',denominator:'10.000 kasus yang sudah mengakses layanan penerima dan selesai dievaluasi; kasus belum dilayani tidak dianggap tidak tepat.',source:'Evaluasi kebutuhan medis dan kemampuan fasilitas',volume:'8.240 tepat · 1.760 tidak tepat',action:'Evaluasi pemilihan fasilitas penerima dan pemetaan kemampuan pelayanan.',series:[72,73,74,75,76,77,78,79,80,80.5,80.8,82.4]},
+ {id:'duration',stage:'Output',label:'Durasi perjalanan pelayanan',category:'Efektivitas pelayanan',value:24.4,target:25,unit:'hari',direction:'max',system:false,previous:24.2,definition:'Rata-rata hari kalender sejak pasien pertama diterima di FPKTL hingga episode rujukan selesai.',denominator:'92.000 episode selesai dan eligible; 7.792 episode belum selesai dipisahkan.',source:'Tanggal penerimaan FPKTL dan penyelesaian episode',volume:'92.000 episode selesai · median 21 hari',action:'Telaah distribusi dan kasus >35 hari, bukan hanya rata-rata.',series:[27.2,26.4,26.8,25.9,25.1,25.5,24.8,24.9,24.1,24.5,24.2,24.4]},
+ {id:'transfers',stage:'Output',label:'Perpindahan fasilitas kesehatan',category:'Efisiensi perjalanan',value:1.6,target:2,unit:'kali',direction:'max',system:false,previous:1.6,definition:'Rata-rata perpindahan fasilitas hingga pasien memperoleh pelayanan sesuai kebutuhan medis. Pencakupan rujuk balik perlu dikonfirmasi.',denominator:'92.000 episode selesai dengan riwayat perjalanan lengkap; definisi perpindahan masih provisional.',source:'Riwayat fasilitas dalam episode pelayanan',volume:'87,0% maksimal 2 perpindahan',action:'Telaah kebutuhan klinis pada episode dengan lebih dari 2 perpindahan.',series:[1.9,1.8,1.9,1.7,1.8,1.7,1.6,1.7,1.6,1.5,1.6,1.6]},
+];
+export const meetsTarget = (i: Pick<Indicator,'value'|'target'|'direction'>) => i.direction === 'min' ? i.value >= i.target : i.value <= i.target;
+export const numberLabel = (value: number) => value.toLocaleString('id-ID', {maximumFractionDigits:1});
+export const targetLabel = (i: Indicator) => `${i.direction === 'max' ? '≤ ' : ''}${numberLabel(i.target)}${i.unit === '%' ? '%' : ` ${i.unit}`}`;
+export function getIndicators(period: string, scoped: boolean): Indicator[] {
+ return indicators.map(i => {
+  const offset = period === '2025' ? (i.direction === 'min' ? -1 : 0.3) : 0;
+  const local = scoped && !i.system ? (i.direction === 'min' ? -1.2 : 0.2) : 0;
+  const delta = offset + local;
+  return {...i, value:Number((i.value+delta).toFixed(1)), series:i.series.map(v=>Number((v+delta).toFixed(1)))};
+ });
+}
+export const trendData = (i: Indicator) => i.series.map((value,index)=>({month:months[index],value}));
+export const indicatorBreakdown = (i: Indicator) => {
+ if(i.id==='uptime'||i.id==='mttr') return [{label:'API rujukan · 12 Des',value:18},{label:'Bridging · 08 Des',value:42},{label:'Tracking · 03 Des',value:25}];
+ if(i.id==='complaints') return [{label:'Sesuai SLA',value:456},{label:'Terlambat',value:44},{label:'Terbuka',value:24}];
+ if(i.id==='duration') return [{label:'≤7 hari',value:13800},{label:'8–14 hari',value:20240},{label:'15–25 hari',value:34040},{label:'26–35 hari',value:15640},{label:'>35 hari',value:8280}];
+ if(i.id==='transfers') return [{label:'0 kali',value:4600},{label:'1 kali',value:46000},{label:'2 kali',value:29440},{label:'3 kali',value:9200},{label:'>3 kali',value:2760}];
+ if(i.id==='bridging') return [{label:'Production berhasil',value:968},{label:'Belum berhasil',value:32}];
+ if(i.id==='tracking') return [{label:'Terlacak lengkap',value:94600},{label:'Tidak lengkap',value:5400}];
+ return [{label:'Tepat',value:i.id==='service'?8760:8240},{label:'Tidak tepat',value:i.id==='service'?1240:1760}];
+};
