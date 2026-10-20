@@ -10,14 +10,14 @@ Ini revisi tampilan saja. Angka ilustrasi, target, aturan pencapaian, filter, da
 4. **Form memakai shadcn/ui**: dropdown filter diganti dengan `Select`, rentang tanggal memakai `Popover` dan `Calendar`, ditambah `Button` serta `Label`. Semua komponen ini sudah tersedia di project. Ikon tetap dari Lucide.
 5. **Kartu hijau besar** dibuat ulang mengikuti referensi: satu kartu hijau tua horizontal yang ringkas. Di kiri ada label kecil "Overview pencapaian", judul "Input, proses, dan hasil pelayanan rujukan RBKP", serta periode dan jumlah indikator. Di kanan ada dua angka yang dipisah garis tipis: "X / 9 Memenuhi target" dan "Y Perlu perhatian" (kuning). Ada juga motif dekoratif samar di pojok kanan.
 6. **Kartu indikator ringkas (eksperimen)**: komponen kartu baru yang tidak menimpa kartu lama.
-   - Isi kartu: kategori kecil, nama indikator, nilai besar dengan satuan, garis tren mini (hijau jika tercapai, kuning jika belum), target, dan label status "Tercapai" atau "Belum tercapai".
-   - Kolom: 3 di desktop, 2 di tablet, 1 di mobile. Judul tahap (Input, Proses, Output) memakai aksen garis teal di kiri, seperti referensi.
-   - Ada tombol pilihan "Tampilan kartu: Ringkas / Klasik" di toolbar Overview, jadi Anda bisa membandingkan kedua desain. Desain baru menjadi default. Klik kartu tetap membuka rincian indikator.
+  - Isi kartu: kategori kecil, nama indikator, nilai besar dengan satuan, garis tren mini (hijau jika tercapai, kuning jika belum), target, dan label status "Tercapai" atau "Belum tercapai".
+  - Kolom: 3 di desktop, 2 di tablet, 1 di mobile. Judul tahap (Input, Proses, Output) memakai aksen garis teal di kiri, seperti referensi.
+  - Ada tombol pilihan "Tampilan kartu: Ringkas / Klasik" di toolbar Overview, jadi Anda bisa membandingkan kedua desain. Desain baru menjadi default. Klik kartu tetap membuka rincian indikator.
 7. **Animasi count-up**: angka mulai bergerak saat kartu terlihat di layar, naik 10 setiap 300 ms, dan berhenti tepat di nilai aslinya.
-   - Animasi hanya berjalan sekali per kartu, dan diulang jika filter mengubah nilainya.
-   - Jika nilainya di bawah 10 atau desimal, langkahnya disesuaikan agar angka akhir tetap tepat.
-   - Format angka Indonesia (koma desimal) tetap dipakai.
-   - Animasi dimatikan jika pengguna memilih pengaturan kurangi gerakan (reduced motion).
+  - Animasi hanya berjalan sekali per kartu, dan diulang jika filter mengubah nilainya.
+  - Jika nilainya di bawah 10 atau desimal, langkahnya disesuaikan agar angka akhir tetap tepat.
+  - Format angka Indonesia (koma desimal) tetap dipakai.
+  - Animasi dimatikan jika pengguna memilih pengaturan kurangi gerakan (reduced motion).
 8. **Sumbu Y grafik tren mulai dari 0**: berlaku untuk grafik tren indikator (panel tren dan rincian) dan tren di tab Layanan dan Output Rujukan. Garis target tetap ditampilkan.
 9. **Pengecekan**: tampilan desktop, tablet, dan mobile tanpa geser ke samping, filter dan Reset, tab, rincian indikator, animasi, dan export CSV.
 
@@ -31,3 +31,5 @@ Ini revisi tampilan saja. Angka ilustrasi, target, aturan pencapaian, filter, da
 - Ganti `YAxis domain` menjadi `[0, 'auto']` untuk `Trend` dan `IndicatorTrend`. Data tidak berubah.
 - Tidak ada perubahan pada `rbkp-data.ts` dan `data.ts`. Tes yang ada harus tetap lulus.
 - Perbarui aturan di `AGENTS.md` tentang varian kartu indikator.
+
+card, filter area juga dibuat rounded 16px (kecuali komponen form dan button)
