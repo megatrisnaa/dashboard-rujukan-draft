@@ -37,7 +37,8 @@ export function useCountUp<T extends HTMLElement>(target: number) {
     let i = 0;
     setDisplay(0);
     const id = window.setInterval(() => {
-      setDisplay(steps[i]);
+      const next = steps[i];
+      if (next !== undefined) setDisplay(next);
       i += 1;
       if (i >= steps.length) window.clearInterval(id);
     }, COUNT_UP_INTERVAL);

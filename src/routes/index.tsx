@@ -82,7 +82,7 @@ function FilterSelect({id,label,value,onChange,options,icon}:{id:string;label:st
  return <div className="filter-field"><Label htmlFor={id} className="sr-only">{label}</Label><Select value={value} onValueChange={onChange}><SelectTrigger id={id} aria-label={label} className="filter-trigger">{icon&&<CalendarDays className="text-muted-foreground"/>}<SelectValue/></SelectTrigger><SelectContent>{options.map(o=><SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>)}</SelectContent></Select></div>;
 }
 const toISO=(d:Date)=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-const fromISO=(s:string)=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fromISO=(s:string)=>{const parts=s.split('-');const y=Number(parts[0]??1970);const m=Number(parts[1]??1);const d=Number(parts[2]??1);return new Date(y,m-1,d)};
 function DateField({id,label,value,onChange,min,max}:{id:string;label:string;value:string;onChange:(v:string)=>void;min?:string;max?:string}){
  const date=fromISO(value);
  return <div className="filter-field"><Label htmlFor={id} className="sr-only">{label}</Label><Popover><PopoverTrigger asChild><Button id={id} variant="outline" className="filter-trigger" aria-label={label}><span>{label}: {date.toLocaleDateString('id-ID',{day:'2-digit',month:'short',year:'numeric'})}</span><CalendarDays className="text-muted-foreground"/></Button></PopoverTrigger><PopoverContent className="w-auto p-0" align="start"><Calendar mode="single" selected={date} defaultMonth={date} onSelect={d=>d&&onChange(toISO(d))} disabled={d=>(min?d<fromISO(min):false)||(max?d>fromISO(max):false)}/></PopoverContent></Popover></div>;
