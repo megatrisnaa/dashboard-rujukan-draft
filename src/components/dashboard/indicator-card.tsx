@@ -4,14 +4,27 @@ import { Button } from '@/components/ui/button';
 import { type Indicator, meetsTarget, numberLabel, targetLabel } from './rbkp-data';
 import { useCountUp } from './use-count-up';
 
-export type CardVariant = 'compact' | 'classic';
+export type CardVariant = 'experiment' | 'compact' | 'classic';
 /** Change to 'classic' to restore the previous indicator card layout by default. */
-export const DEFAULT_CARD_VARIANT: CardVariant = 'compact';
+export const DEFAULT_CARD_VARIANT: CardVariant = 'experiment';
 
-export function Sparkline({ indicator, good }: { indicator: Indicator; good: boolean }) {
-  const color = good ? 'var(--success)' : 'var(--chart-4)';
-  const id = `spark-${indicator.id}`;
+export function Sparkline({ indicator, good, experiment = false }: { indicator: Indicator; good: boolean; experiment?: boolean }) {
+  const color = experiment
+    ? good ? 'var(--indicator-experiment-success-line)' : 'var(--indicator-experiment-error-line)'
+    : good ? 'var(--success)' : 'var(--chart-4)';
+  const id = `${experiment ? 'experiment-spark' : 'spark'}-${indicator.id}`;
   return <div className="sparkline" aria-hidden="true"><ResponsiveContainer width="100%" height="100%"><AreaChart data={indicator.series.map(v => ({ v }))} margin={{ top: 2, right: 0, left: 0, bottom: 0 }}><defs><linearGradient id={id} x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor={color} stopOpacity={0.45} /><stop offset="100%" stopColor={color} stopOpacity={0} /></linearGradient></defs><Area isAnimationActive={false} dataKey="v" stroke={color} strokeWidth={2} fill={`url(#${id})`} /></AreaChart></ResponsiveContainer></div>;
+}
+
+export function IndicatorCardExperiment({ indicator: i, onOpen }: { indicator: Indicator; onOpen: () => void }) {
+  const good = meetsTarget(i);
+  const { ref, display } = useCountUp<HTMLSpanElement>(i.value);
+  return <Button variant="ghost" className="indicator-experiment" onClick={onOpen} aria-label={`Detail ${i.label}`}>
+    <span className="experiment-top"><span className="experiment-title">{i.label}</span><ArrowUpRight size={15} /></span>
+    <span className="experiment-value-row"><span className="experiment-value" ref={ref}><span aria-hidden="true">{numberLabel(display)}</span><span className="sr-only">{numberLabel(i.value)}</span><small>{i.unit}</small></span><Sparkline indicator={i} good={good} experiment /></span>
+    <span className="experiment-target">Target {targetLabel(i)}</span>
+    <span className={`experiment-status ${good ? 'good' : 'bad'}`}>{good ? <Check size={12} /> : <CircleAlert size={12} />}{good ? 'Tercapai' : 'Belum tercapai'}</span>
+  </Button>;
 }
 
 export function IndicatorCardCompact({ indicator: i, onOpen }: { indicator: Indicator; onOpen: () => void }) {
