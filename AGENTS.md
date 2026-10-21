@@ -13,3 +13,4 @@
 - Keep this dashboard mockup browser-only with typed illustrative datasets; live clinical data and operational referral transactions are outside the mockup scope.
 - Keep reusable visualizations, referral datasets, and typed RBKP indicator rules in dedicated dashboard modules; the home route composes Overview and existing referral analytics with shared filters to avoid mixing system-level and facility-level metrics.
 - Define dashboard styling and chart colors through semantic global CSS tokens so visualizations and controls share one design system.
+- Keep RBKP indicator-card presentation variants isolated in the dashboard card module; retain prior variants when adding an experiment so users can compare or restore designs without changing indicator rules.
