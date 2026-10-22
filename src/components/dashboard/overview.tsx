@@ -29,7 +29,6 @@ export function Overview({data,scoped,period,referralType}:{data:Indicator[];sco
  const active=referralType!=='all';
  const [detailTab,setDetailTab]=useState<ReferralType>(referralType);
  const openDetail=(i:Indicator)=>{setDetailTab(referralType);setDetail(i)};
- const detailRows=detail?.byType?breakdownByType(detail,period,scoped):null;
  const trend=data.find(i=>i.id===trendId)??data[0];
  const met=data.filter(meetsTarget);
  const attention=data.filter(i=>!meetsTarget(i));
