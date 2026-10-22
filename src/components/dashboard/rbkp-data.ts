@@ -68,3 +68,16 @@ export const indicatorBreakdown = (i: Indicator) => {
  if(i.id==='tracking') return [{label:'Terlacak lengkap',value:94600},{label:'Tidak lengkap',value:5400}];
  return [{label:'Tepat',value:i.id==='service'?8760:8240},{label:'Tidak tepat',value:i.id==='service'?1240:1760}];
 };
+export type DetailPoint = { month: string; value: number; target: number | null };
+export const statusLabel = (value: number, target: number | null, direction: Indicator['direction']) =>
+ target === null ? 'Target belum ditetapkan' : meetsTarget({ value, target, direction }) ? 'Tercapai' : 'Belum tercapai';
+/** Detail view for one indicator and referral type; system indicators ignore the type. Returns null when data is unavailable. */
+export function detailSeries(id: string, type: ReferralType, period: string, scoped: boolean, targets: Partial<Record<ReferralType, number | null>> = {}) {
+ const base = indicators.find(x => x.id === id);
+ if (!base) return null;
+ const effective = base.byType ? type : 'all';
+ const v = getIndicators(period, scoped, effective).find(x => x.id === id);
+ if (!v || v.series.length === 0) return null;
+ const target = effective in targets ? targets[effective] ?? null : v.target;
+ return { value: v.value, target, status: statusLabel(v.value, target, v.direction), points: v.series.map((value, idx) => ({ month: months[idx] ?? `${idx + 1}`, value, target })) as DetailPoint[] };
+}
