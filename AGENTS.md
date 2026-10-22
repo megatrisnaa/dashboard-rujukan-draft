@@ -14,3 +14,5 @@
 - Keep reusable visualizations, referral datasets, and typed RBKP indicator rules in dedicated dashboard modules; the home route composes Overview and existing referral analytics with shared filters to avoid mixing system-level and facility-level metrics.
 - Define dashboard styling and chart colors through semantic global CSS tokens so visualizations and controls share one design system.
 - Keep RBKP indicator-card presentation variants isolated in the dashboard card module; retain prior variants when adding an experiment so users can compare or restore designs without changing indicator rules.
+- Referral-type filters affect only the five patient-service RBKP indicators; keep the four system indicators invariant and derive category output analytics from the same indicator rules to prevent conflicting figures.
+- Keep illustrative referral volume factors, facility output adjustments and CSV encoding in the dedicated referral analytics module so all analytics tabs and downloads share the same filter context.

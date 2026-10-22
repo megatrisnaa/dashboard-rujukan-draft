@@ -47,12 +47,13 @@ export function getIndicators(period: string, scoped: boolean, referralType: Ref
   return base;
  });
 }
-export const referralTypeLabel = (type: ReferralType) => type === 'all' ? 'Semua Jenis Rujukan' : referralCategories.find(c => c.value === type)!.label;
+export const referralTypeLabel = (type: ReferralType) => type === 'all' ? 'Semua Jenis Rujukan' : referralCategories.find(c => c.value === type)?.label ?? 'Semua Jenis Rujukan';
 export function breakdownByType(i: Indicator, period: string, scoped: boolean) {
- if(!i.byType) return null;
+ const byType = i.byType;
+ if(!byType) return null;
  const delta = filterDelta(i, period, scoped);
  return referralCategories.map(c => {
-  const cat = i.byType![c.value];
+  const cat = byType[c.value];
   return {type:c.value, label:c.label, value:Number((cat.value+delta).toFixed(1)), target:cat.target};
  });
 }
