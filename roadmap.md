@@ -8,5 +8,10 @@
 - [x] Verify target rules, infrastructure filter scope, and Overview interactions.
 
 ## Eksperimen desain kartu indikator RBKP
-- [ ] Tambahkan varian Eksperimen dengan palet referensi, dan pertahankan pilihan Ringkas serta Klasik.
-- [ ] Verifikasi pilihan kartu, rincian indikator, dan tata letak desktop, tablet, serta ponsel.
+- [x] Tambahkan varian Eksperimen dengan palet referensi, dan pertahankan pilihan Ringkas serta Klasik.
+- [x] Verifikasi pilihan kartu, rincian indikator, dan tata letak desktop, tablet, serta ponsel.
+
+## Filter jenis rujukan
+- [x] Terapkan kategori pada kedua tab analitik, rincian indikator, dan CSV.
+- [x] Lengkapi label tingkat sistem dan penanda target kategori ilustrasi.
+- [x] Uji invariansi sistem, breakdown kategori, Reset, unduhan, dan tampilan lintas ukuran.
