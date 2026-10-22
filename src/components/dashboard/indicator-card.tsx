@@ -16,22 +16,22 @@ export function Sparkline({ indicator, good, experiment = false }: { indicator: 
   return <div className="sparkline" aria-hidden="true"><ResponsiveContainer width="100%" height="100%"><AreaChart data={indicator.series.map(v => ({ v }))} margin={{ top: 2, right: 0, left: 0, bottom: 0 }}><defs><linearGradient id={id} x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor={color} stopOpacity={0.45} /><stop offset="100%" stopColor={color} stopOpacity={0} /></linearGradient></defs><Area isAnimationActive={false} dataKey="v" stroke={color} strokeWidth={2} fill={`url(#${id})`} /></AreaChart></ResponsiveContainer></div>;
 }
 
-export function IndicatorCardExperiment({ indicator: i, onOpen }: { indicator: Indicator; onOpen: () => void }) {
+export function IndicatorCardExperiment({ indicator: i, onOpen, systemLabel = false }: { indicator: Indicator; onOpen: () => void; systemLabel?: boolean }) {
   const good = meetsTarget(i);
   const { ref, display } = useCountUp<HTMLSpanElement>(i.value);
   return <Button variant="ghost" className="indicator-experiment" onClick={onOpen} aria-label={`Detail ${i.label}`}>
-    <span className="experiment-top"><span className="experiment-title">{i.label}</span><ArrowUpRight size={15} /></span>
+    <span className="experiment-top"><span className="experiment-title">{i.label}</span><span className="experiment-meta">{systemLabel && <span className="system-chip" title="Tingkat sistem — tidak difilter berdasarkan jenis rujukan"><Globe2 size={11} />Tingkat sistem</span>}<ArrowUpRight size={15} /></span></span>
     <span className="experiment-value-row"><span className="experiment-value" ref={ref}><span aria-hidden="true">{numberLabel(display)}</span><span className="sr-only">{numberLabel(i.value)}</span><small>{i.unit}</small></span><Sparkline indicator={i} good={good} experiment /></span>
     <span className="experiment-target">Target {targetLabel(i)}</span>
     <span className={`experiment-status ${good ? 'good' : 'bad'}`}>{good ? <Check size={12} /> : <CircleAlert size={12} />}{good ? 'Tercapai' : 'Belum tercapai'}</span>
   </Button>;
 }
 
-export function IndicatorCardCompact({ indicator: i, onOpen }: { indicator: Indicator; onOpen: () => void }) {
+export function IndicatorCardCompact({ indicator: i, onOpen, systemLabel = false }: { indicator: Indicator; onOpen: () => void; systemLabel?: boolean }) {
   const good = meetsTarget(i);
   const { ref, display } = useCountUp<HTMLSpanElement>(i.value);
   return <Button variant="ghost" className="compact-card" onClick={onOpen} aria-label={`Detail ${i.label}`}>
-    <div className="compact-top"><span><TrendingUp size={13} />{i.category}{i.system && <Globe2 size={12} aria-label="Sistem nasional" />}</span><ArrowUpRight size={14} /></div>
+    <div className="compact-top"><span><TrendingUp size={13} />{i.category}{i.system && !systemLabel && <Globe2 size={12} aria-label="Sistem nasional" />}{systemLabel && <span className="system-chip" title="Tingkat sistem — tidak difilter berdasarkan jenis rujukan"><Globe2 size={11} />Tingkat sistem</span>}</span><ArrowUpRight size={14} /></div>
     <h3>{i.label}</h3>
     <div className="compact-value-row"><span className="compact-value" ref={ref}><span aria-hidden="true">{numberLabel(display)}</span><span className="sr-only">{numberLabel(i.value)}</span><small>{i.unit}</small></span><Sparkline indicator={i} good={good} /></div>
     <span className="compact-target">Target {targetLabel(i)}</span>
