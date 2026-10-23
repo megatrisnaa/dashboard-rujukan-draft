@@ -131,3 +131,6 @@
 .detail-chart-head span{font-size:var(--font-caption);color:var(--muted-foreground)}
 .info-tip{display:none!important}
 @media (max-width:700px){.main-tabs button{font-size:var(--font-caption)}}
+
+.detail-distribution{margin-top:20px;padding-top:18px;border-top:1px solid var(--border)}
+.detail-distribution .detail-chart-head{margin-top:0;margin-bottom:12px}
