@@ -112,3 +112,6 @@
 .ds-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .ds-type{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--border);padding:8px 0}
 .ds-type code{width:150px;flex-shrink:0;font-size:var(--font-caption);color:var(--muted-foreground)}
+.indicator-detail-value .status-warn,.indicator-detail-value .status-good{border:1px solid;border-radius:999px;font-weight:600;padding:4px 10px}
+.indicator-detail-value .status-warn{background:var(--indicator-experiment-error-bg);color:var(--indicator-experiment-error);border-color:var(--indicator-experiment-error-line)}
+.indicator-detail-value .status-good{background:var(--indicator-experiment-success-bg);color:var(--indicator-experiment-success);border-color:var(--indicator-experiment-success-line)}
