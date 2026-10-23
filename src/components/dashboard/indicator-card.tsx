@@ -1,14 +1,13 @@
-import { ArrowUpRight, Check, CircleAlert, Globe2, TrendingUp } from 'lucide-react';
+import { ArrowUpRight, Check, CircleAlert, Globe2, Info, TrendingUp } from 'lucide-react';
 import { ResponsiveContainer, AreaChart, Area } from 'recharts';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 
 /** scope = category label for breakdown indicators, null for system-level indicators. */
 export function ScopeBadge({ scope }: { scope?: string | null | undefined }) {
   if (scope === undefined) return null;
   const tip = scope === null ? 'Indikator ini mengukur performa sistem secara keseluruhan dan tidak dibagi berdasarkan jenis rujukan.' : 'Nilai indikator mengikuti kategori jenis rujukan yang dipilih.';
-  return <TooltipProvider delayDuration={200}><Tooltip><TooltipTrigger asChild><Badge variant="secondary" className="scope-badge">{scope === null && <Globe2 size={11} />}{scope ?? 'Tingkat Sistem'}</Badge></TooltipTrigger><TooltipContent>{tip}</TooltipContent></Tooltip></TooltipProvider>;
+  return <TooltipProvider delayDuration={200}><Tooltip><TooltipTrigger asChild><span className="scope-info" role="note" tabIndex={0} onClick={e => e.stopPropagation()}>Data: {scope ?? 'Tingkat Sistem'}<Info size={13} /></span></TooltipTrigger><TooltipContent>{tip}</TooltipContent></Tooltip></TooltipProvider>;
 }
 import { type Indicator, meetsTarget, numberLabel, targetLabel } from './rbkp-data';
 import { useCountUp } from './use-count-up';
@@ -29,10 +28,10 @@ export function IndicatorCardExperiment({ indicator: i, onOpen, scope }: { indic
   const good = meetsTarget(i);
   const { ref, display } = useCountUp<HTMLSpanElement>(i.value);
   return <Button variant="ghost" className="indicator-experiment" onClick={onOpen} aria-label={`Detail ${i.label}`}>
-    <span className="experiment-top"><span className="experiment-title">{i.label}</span><span className="experiment-meta"><ScopeBadge scope={scope} /><ArrowUpRight size={15} /></span></span>
+    <span className="experiment-top"><span className="experiment-title">{i.label}</span><ArrowUpRight size={15} className="experiment-arrow" /></span>
     <span className="experiment-value-row"><span className="experiment-value" ref={ref}><span aria-hidden="true">{numberLabel(display)}</span><span className="sr-only">{numberLabel(i.value)}</span><small>{i.unit}</small></span><Sparkline indicator={i} good={good} experiment /></span>
     <span className="experiment-target">Target {targetLabel(i)}</span>
-    <span className={`experiment-status ${good ? 'good' : 'bad'}`}>{good ? <Check size={12} /> : <CircleAlert size={12} />}{good ? 'Tercapai' : 'Belum tercapai'}</span>
+    <span className="card-foot"><span className={`experiment-status ${good ? 'good' : 'bad'}`}>{good ? <Check size={12} /> : <CircleAlert size={12} />}{good ? 'Tercapai' : 'Belum Tercapai'}</span><ScopeBadge scope={scope} /></span>
   </Button>;
 }
 
@@ -40,11 +39,11 @@ export function IndicatorCardCompact({ indicator: i, onOpen, scope }: { indicato
   const good = meetsTarget(i);
   const { ref, display } = useCountUp<HTMLSpanElement>(i.value);
   return <Button variant="ghost" className="compact-card" onClick={onOpen} aria-label={`Detail ${i.label}`}>
-    <div className="compact-top"><span><TrendingUp size={13} />{i.category}<ScopeBadge scope={scope} /></span><ArrowUpRight size={14} /></div>
+    <div className="compact-top"><span><TrendingUp size={13} />{i.category}</span><ArrowUpRight size={14} /></div>
     <h3>{i.label}</h3>
     <div className="compact-value-row"><span className="compact-value" ref={ref}><span aria-hidden="true">{numberLabel(display)}</span><span className="sr-only">{numberLabel(i.value)}</span><small>{i.unit}</small></span><Sparkline indicator={i} good={good} /></div>
     <span className="compact-target">Target {targetLabel(i)}</span>
-    <span className={`compact-status ${good ? 'good' : 'warn'}`}>{good ? <Check size={12} /> : <CircleAlert size={12} />}{good ? 'Tercapai' : 'Belum tercapai'}</span>
+    <span className="card-foot"><span className={`compact-status ${good ? 'good' : 'warn'}`}>{good ? <Check size={12} /> : <CircleAlert size={12} />}{good ? 'Tercapai' : 'Belum Tercapai'}</span><ScopeBadge scope={scope} /></span>
   </Button>;
 }
 
