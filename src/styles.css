@@ -115,3 +115,19 @@
 .indicator-detail-value .status-warn,.indicator-detail-value .status-good{border:1px solid;border-radius:999px;font-weight:600;padding:4px 10px}
 .indicator-detail-value .status-warn{background:var(--indicator-experiment-error-bg);color:var(--indicator-experiment-error);border-color:var(--indicator-experiment-error-line)}
 .indicator-detail-value .status-good{background:var(--indicator-experiment-success-bg);color:var(--indicator-experiment-success);border-color:var(--indicator-experiment-success-line)}
+
+/* Revisi lanjutan 23 Okt 2026 */
+.hero-logogram{opacity:1;filter:none;height:180%;right:-40px;z-index:0}
+.overview-hero>*:not(.hero-logogram){position:relative;z-index:1}
+.main-tabs button{font-size:var(--font-body-s);line-height:var(--lh-body-s)}
+.detail-tabs button{font-size:var(--font-caption)}
+.indicator-detail-value{display:flex;align-items:flex-end;gap:32px;flex-wrap:wrap}
+.detail-figure{display:flex;flex-direction:column;gap:4px}
+.detail-figure-label{font-size:var(--font-caption);color:var(--muted-foreground);font-weight:500}
+.detail-figure-target{font-size:var(--font-h6);font-weight:600;color:var(--foreground)}
+.indicator-detail-value .detail-status{margin-left:auto;align-self:center}
+.detail-chart-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:8px}
+.detail-chart-head h3{font-size:var(--font-body-s);font-weight:600}
+.detail-chart-head span{font-size:var(--font-caption);color:var(--muted-foreground)}
+.info-tip{display:none!important}
+@media (max-width:700px){.main-tabs button{font-size:var(--font-caption)}}
