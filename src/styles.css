@@ -123,9 +123,9 @@
 .detail-tabs button{font-size:var(--font-caption)}
 .indicator-detail-value{display:flex;align-items:flex-end;gap:32px;flex-wrap:wrap}
 .detail-figure{display:flex;flex-direction:column;gap:4px}
-.detail-figure-label{font-size:var(--font-caption);color:var(--muted-foreground);font-weight:500}
-.detail-figure-target{font-size:var(--font-h6);font-weight:600;color:var(--foreground)}
+.detail-figure-target{font-size:var(--font-body-s);font-weight:500;color:var(--muted-foreground)}
 .indicator-detail-value .detail-status{margin-left:auto;align-self:center}
+.experiment-status.neutral{background:var(--muted);color:var(--muted-foreground);border-color:var(--border)}
 .detail-chart-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:8px}
 .detail-chart-head h3{font-size:var(--font-body-s);font-weight:600}
 .detail-chart-head span{font-size:var(--font-caption);color:var(--muted-foreground)}
