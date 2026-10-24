@@ -15,3 +15,5 @@
 - [x] Terapkan kategori pada kedua tab analitik, rincian indikator, dan CSV.
 - [x] Lengkapi label tingkat sistem dan penanda target kategori ilustrasi.
 - [x] Uji invariansi sistem, breakdown kategori, Reset, unduhan, dan tampilan lintas ukuran.
+## Integrasi RBKP KRIS iDRG
+- [x] Judul baru, tanda target ≥/≤, tab Indikator RBKP/KRIS/iDRG dengan data ilustrasi.
