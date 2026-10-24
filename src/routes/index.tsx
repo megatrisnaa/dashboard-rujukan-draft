@@ -11,7 +11,7 @@ import { Panel, Metric, SectionTitle, Trend, Legend, Donut, Columns, Segments } 
 import { diagnoses, facilities, fmt } from '@/components/dashboard/data';
 import { Overview, type OverviewGroup } from '@/components/dashboard/overview';
 import { krisIndicators, idrgIndicators } from '@/components/dashboard/kris-idrg-data';
-import { BedDouble, Smile, Users, Cpu } from 'lucide-react';
+import { BedDouble, Smile, Cpu } from 'lucide-react';
 const krisGroups:OverviewGroup[]=[{stage:'Struktur',sub:'Ketersediaan & kepatuhan tempat tidur KRIS',icon:BedDouble},{stage:'Kualitas',sub:'Kepuasan pasien & utilisasi',icon:Smile}];
 const idrgGroups:OverviewGroup[]=[{stage:'Kapasitas',sub:'Kesiapan SDM & kemandirian RS',icon:Users},{stage:'Sistem',sub:'Integrasi & kualitas grouping',icon:Cpu}];
 import { getIndicators, targetLabel, numberLabel, referralTypeLabel, type ReferralType } from '@/components/dashboard/rbkp-data';
@@ -19,7 +19,7 @@ import { getIndicators, targetLabel, numberLabel, referralTypeLabel, type Referr
 import { referralVolumeFactors, getReferralOutput, facilityOutput, summaryCsv } from '@/components/dashboard/referral-analytics';
 
 export const Route = createFileRoute('/')({
- head:()=>({meta:[{title:'Dashboard Integrasi RBKP KRIS iDRG | SATUSEHAT'},{name:'description',content:'Evaluasi sembilan indikator RBKP: kesiapan sistem, proses rujukan, dan hasil perjalanan pasien.'},{property:'og:title',content:'Dashboard Integrasi RBKP KRIS iDRG | SATUSEHAT'},{property:'og:description',content:'Overview indikator Input, Proses, dan Output evaluasi rujukan berbasis kemampuan pelayanan.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}),
+ head:()=>({meta:[{title:'Dashboard Integrasi RBKP KRIS iDRG | SATUSEHAT'},{name:'description',content:'Evaluasi indikator RBKP, KRIS, dan iDRG beserta layanan dan output rujukan.'},{property:'og:title',content:'Dashboard Integrasi RBKP KRIS iDRG | SATUSEHAT'},{property:'og:description',content:'Overview indikator Input, Proses, dan Output evaluasi rujukan berbasis kemampuan pelayanan.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}),
  component:Dashboard,
 });
 const methods = [
