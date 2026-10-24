@@ -9,13 +9,15 @@ export const referralCategories: { value: ReferralCategory; label: string }[] = 
  { value: 'igd', label: 'IGD' },
 ];
 
-export type Stage = 'Input' | 'Proses' | 'Output';
+export type Stage = 'Input' | 'Proses' | 'Output' | 'Struktur' | 'Kualitas' | 'Kapasitas' | 'Sistem';
 export type Indicator = {
  id: string; stage: Stage; label: string; category: string; value: number; target: number;
  unit: '%' | 'menit' | 'hari' | 'kali'; direction: 'min' | 'max'; system: boolean;
  previous: number; definition: string; denominator: string; source: string; volume: string;
  action: string; series: number[];
  breakdown?: boolean; byType?: Record<ReferralCategory, CategoryStats>;
+ /** Upper bound for range targets (e.g. BOR 80–85%). */
+ targetMax?: number; distribution?: {label:string;value:number}[]; readiness?: string;
 };
 export const indicators: Indicator[] = [
  {id:'bridging',stage:'Input',label:'Interoperabilitas & bridging',category:'Kesiapan integrasi',value:96.8,target:100,unit:'%',direction:'min',system:false,previous:94.2,definition:'FPKTP dengan SIM Fasyankes yang berhasil mengirimkan data rujukan ke sistem production; bukan hanya terhubung.',denominator:'1.000 FPKTP peserta uji coba dengan SIM Fasyankes.',source:'Log pengiriman SIM Fasyankes → production',volume:'968 berhasil · 32 belum berhasil',action:'Tindak lanjuti 32 FPKTP yang belum berhasil mengirim data production.',series:[72,76,79,82,85,88,90,92,94,95,96,96.8]},
@@ -28,9 +30,9 @@ export const indicators: Indicator[] = [
  {id:'duration',stage:'Output',label:'Durasi perjalanan pelayanan',category:'Efektivitas pelayanan',value:24.4,target:25,unit:'hari',direction:'max',system:false,previous:24.2,definition:'Rata-rata hari kalender sejak pasien pertama diterima di FPKTL hingga episode rujukan selesai.',denominator:'92.000 episode selesai dan eligible; 7.792 episode belum selesai dipisahkan.',source:'Tanggal penerimaan FPKTL dan penyelesaian episode',volume:'92.000 episode selesai · median 21 hari',action:'Telaah distribusi dan kasus >35 hari, bukan hanya rata-rata.',series:[27.2,26.4,26.8,25.9,25.1,25.5,24.8,24.9,24.1,24.5,24.2,24.4],breakdown:true,byType:{'rawat-jalan':{value:21.8,target:24,previous:22.4,series:[24.8,24.2,24.5,23.6,22.9,23.2,22.6,22.7,22,22.3,22.4,21.8]},'rawat-inap':{value:26.3,target:23,previous:26.6,series:[29.8,29,29.4,28.5,27.7,28.1,27.4,27.5,26.8,27.1,26.6,26.3]},'igd':{value:18.9,target:22,previous:19.6,series:[22.4,21.8,22.1,21.2,20.5,20.9,20.2,20.3,19.6,19.9,19.6,18.9]}}},
  {id:'transfers',stage:'Output',label:'Perpindahan fasilitas kesehatan',category:'Efisiensi perjalanan',value:1.6,target:2,unit:'kali',direction:'max',system:false,previous:1.6,definition:'Rata-rata perpindahan fasilitas hingga pasien memperoleh pelayanan sesuai kebutuhan medis. Pencakupan rujuk balik perlu dikonfirmasi.',denominator:'92.000 episode selesai dengan riwayat perjalanan lengkap; definisi perpindahan masih provisional.',source:'Riwayat fasilitas dalam episode pelayanan',volume:'87,0% maksimal 2 perpindahan',action:'Telaah kebutuhan klinis pada episode dengan lebih dari 2 perpindahan.',series:[1.9,1.8,1.9,1.7,1.8,1.7,1.6,1.7,1.6,1.5,1.6,1.6],breakdown:true,byType:{'rawat-jalan':{value:1.4,target:1.9,previous:1.5,series:[1.7,1.6,1.7,1.6,1.5,1.6,1.5,1.5,1.4,1.5,1.5,1.4]},'rawat-inap':{value:1.9,target:1.8,previous:1.9,series:[2.2,2.1,2.2,2.1,2,2.1,2,2,1.9,2,1.9,1.9]},'igd':{value:1.1,target:1.5,previous:1.2,series:[1.4,1.3,1.4,1.3,1.2,1.3,1.2,1.2,1.1,1.2,1.2,1.1]}}},
 ];
-export const meetsTarget = (i: Pick<Indicator,'value'|'target'|'direction'>) => i.direction === 'min' ? i.value >= i.target : i.value <= i.target;
+export const meetsTarget = (i: Pick<Indicator,'value'|'target'|'direction'> & {targetMax?: number}) => i.targetMax !== undefined ? i.value >= i.target && i.value <= i.targetMax : i.direction === 'min' ? i.value >= i.target : i.value <= i.target;
 export const numberLabel = (value: number) => value.toLocaleString('id-ID', {maximumFractionDigits:1});
-export const targetLabel = (i: Indicator) => `${i.direction === 'max' ? '≤ ' : ''}${numberLabel(i.target)}${i.unit === '%' ? '%' : ` ${i.unit}`}`;
+export const targetLabel = (i: Pick<Indicator,'direction'|'unit'|'target'> & {targetMax?: number}) => i.targetMax !== undefined ? `${numberLabel(i.target)}–${numberLabel(i.targetMax)}${i.unit === '%' ? '%' : ` ${i.unit}`}` : `${i.direction === 'max' ? '≤ ' : '≥ '}${numberLabel(i.target)}${i.unit === '%' ? '%' : ` ${i.unit}`}`;
 const filterDelta = (i: Pick<Indicator,'direction'|'system'>, period: string, scoped: boolean) => {
  const offset = period === '2025' ? (i.direction === 'min' ? -1 : 0.3) : 0;
  const local = scoped && !i.system ? (i.direction === 'min' ? -1.2 : 0.2) : 0;
@@ -57,9 +59,10 @@ export function breakdownByType(i: Indicator, period: string, scoped: boolean) {
   return {type:c.value, label:c.label, value:Number((cat.value+delta).toFixed(1)), target:cat.target};
  });
 }
-export const categoryTargetLabel = (i: Pick<Indicator,'direction'|'unit'>, target: number) => `${i.direction === 'max' ? '≤ ' : ''}${numberLabel(target)}${i.unit === '%' ? '%' : ` ${i.unit}`}`;
+export const categoryTargetLabel = (i: Pick<Indicator,'direction'|'unit'>, target: number) => `${i.direction === 'max' ? '≤ ' : '≥ '}${numberLabel(target)}${i.unit === '%' ? '%' : ` ${i.unit}`}`;
 export const trendData = (i: Indicator) => i.series.map((value,index)=>({month:months[index],value}));
 export const indicatorBreakdown = (i: Indicator) => {
+ if(i.distribution) return i.distribution;
  if(i.id==='uptime'||i.id==='mttr') return [{label:'API rujukan · 12 Des',value:18},{label:'Bridging · 08 Des',value:42},{label:'Tracking · 03 Des',value:25}];
  if(i.id==='complaints') return [{label:'Sesuai SLA',value:456},{label:'Terlambat',value:44},{label:'Terbuka',value:24}];
  if(i.id==='duration') return [{label:'≤7 hari',value:13800},{label:'8–14 hari',value:20240},{label:'15–25 hari',value:34040},{label:'26–35 hari',value:15640},{label:'>35 hari',value:8280}];
