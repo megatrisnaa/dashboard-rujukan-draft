@@ -41,7 +41,7 @@ const methods = [
 function Dashboard(){
  const [tab,setTab]=useState('Indikator RBKP');
  const [sel,setSel]=useState<PeriodSelection>(DEFAULT_PERIOD);
- const period='custom';
+ const period:string='custom';
  const [province,setProvince]=useState('all');
  const [city,setCity]=useState('all');
  const [origin,setOrigin]=useState('all');
