@@ -14,6 +14,8 @@ import { useCountUp } from './use-count-up';
 
 export type CardVariant = 'experiment' | 'compact' | 'classic';
 /** Change to 'classic' to restore the previous indicator card layout by default. */
+/** Label cakupan "Data: …" di kartu disembunyikan; set true untuk menampilkan lagi. */
+const SHOW_SCOPE_INFO = false;
 export const DEFAULT_CARD_VARIANT: CardVariant = 'experiment';
 
 export function Sparkline({ indicator, good, experiment = false }: { indicator: Indicator; good: boolean; experiment?: boolean }) {
@@ -31,7 +33,7 @@ export function IndicatorCardExperiment({ indicator: i, onOpen, scope }: { indic
     <span className="experiment-top"><span className="experiment-title">{i.label}</span><ArrowUpRight size={15} className="experiment-arrow" /></span>
     <span className="experiment-value-row"><span className="experiment-value" ref={ref}><span aria-hidden="true">{numberLabel(display)}</span><span className="sr-only">{numberLabel(i.value)}</span><small>{i.unit}</small></span><Sparkline indicator={i} good={good} experiment /></span>
     <span className="experiment-target">Target {targetLabel(i)}</span>
-    <span className="card-foot"><span className={`experiment-status ${good ? 'good' : 'bad'}`}>{good ? <Check size={12} /> : <CircleAlert size={12} />}{good ? 'Tercapai' : 'Belum Tercapai'}</span><ScopeBadge scope={scope} /></span>
+    <span className="card-foot"><span className={`experiment-status ${good ? 'good' : 'bad'}`}>{good ? <Check size={12} /> : <CircleAlert size={12} />}{good ? 'Tercapai' : 'Belum Tercapai'}</span>{SHOW_SCOPE_INFO && <ScopeBadge scope={scope} />}</span>
   </Button>;
 }
 
@@ -43,7 +45,7 @@ export function IndicatorCardCompact({ indicator: i, onOpen, scope }: { indicato
     <h3>{i.label}</h3>
     <div className="compact-value-row"><span className="compact-value" ref={ref}><span aria-hidden="true">{numberLabel(display)}</span><span className="sr-only">{numberLabel(i.value)}</span><small>{i.unit}</small></span><Sparkline indicator={i} good={good} /></div>
     <span className="compact-target">Target {targetLabel(i)}</span>
-    <span className="card-foot"><span className={`compact-status ${good ? 'good' : 'warn'}`}>{good ? <Check size={12} /> : <CircleAlert size={12} />}{good ? 'Tercapai' : 'Belum Tercapai'}</span><ScopeBadge scope={scope} /></span>
+    <span className="card-foot"><span className={`compact-status ${good ? 'good' : 'warn'}`}>{good ? <Check size={12} /> : <CircleAlert size={12} />}{good ? 'Tercapai' : 'Belum Tercapai'}</span>{SHOW_SCOPE_INFO && <ScopeBadge scope={scope} />}</span>
   </Button>;
 }
 
