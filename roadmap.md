@@ -21,4 +21,4 @@
 ## Revisi monitoring Transformasi JKN
 - [x] Sembunyikan tab analitik, bagian prioritas, dan filter jenis rujukan; rincian kategori hanya pada tracking.
 - [x] Perbaiki posisi tooltip, gaya filter periode, dan efek kartu sesuai rencana.
-- [ ] Jalankan tes dan verifikasi penerapan, pembatalan, Reset periode, rincian, dan tampilan lintas ukuran.
+- [x] Jalankan tes dan verifikasi penerapan, pembatalan, Reset periode, rincian, dan tampilan lintas ukuran.
