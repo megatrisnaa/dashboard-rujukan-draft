@@ -22,3 +22,8 @@
 - [x] Sembunyikan tab analitik, bagian prioritas, dan filter jenis rujukan; rincian kategori hanya pada tracking.
 - [x] Perbaiki posisi tooltip, gaya filter periode, dan efek kartu sesuai rencana.
 - [x] Jalankan tes dan verifikasi penerapan, pembatalan, Reset periode, rincian, dan tampilan lintas ukuran.
+
+## Revisi periode dan rincian indikator
+- [ ] Tambahkan 1 Tahun dengan rentang kalender dan perilaku Terapkan/Batalkan yang sama.
+- [ ] Hapus label ilustrasi pada metadata/grafik serta catatan tingkat sistem di rincian bersama.
+- [ ] Uji rentang tanggal, penerapan filter, rincian, dan tampilan desktop/ponsel.

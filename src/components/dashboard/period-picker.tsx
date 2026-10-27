@@ -20,9 +20,9 @@ export function PeriodPicker({ value, onApply }: { value: PeriodSelection; onApp
         <PopoverContent align="start" collisionPadding={16} className="period-panel pointer-events-auto">
           <div className="period-body">
             <div className="period-modes" role="radiogroup" aria-label="Lama periode">
-              {(['1', '3', '6'] as PeriodMode[]).map(m => (
+              {(['1', '3', '6', '12'] as PeriodMode[]).map(m => (
                 <Button variant="ghost" key={m} type="button" role="radio" aria-checked={draft.mode === m} className={draft.mode === m ? 'active' : ''} onClick={() => setDraft(switchMode(draft, m))}>
-                  {m} bulan{draft.mode === m && <Check size={16} />}
+                  {m === '12' ? '1 Tahun' : `${m} bulan`}{draft.mode === m && <Check size={16} />}
                 </Button>
               ))}
             </div>
