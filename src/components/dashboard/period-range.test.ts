@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { formatRange, periodRange, switchMode } from './period-range';
+import { DEFAULT_PERIOD, formatRange, periodRange, switchMode } from './period-range';
 
 describe('period range', () => {
+  it('defaults to October 2026', () => {
+    expect(formatRange(DEFAULT_PERIOD)).toBe('1 Okt 2026 - 31 Okt 2026');
+  });
   it('Triwulan 3 2026 = 1 Jul – 30 Sep', () => {
     expect(formatRange({ mode: '3', year: 2026, index: 2 })).toBe('1 Jul 2026 - 30 Sep 2026');
   });

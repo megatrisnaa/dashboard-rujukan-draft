@@ -16,7 +16,7 @@ export const followTipStyle:CSSProperties={transform:'translate(-50%,calc(-100% 
 export function useFollowTip(){
  const [pos,setPos]=useState<{x:number;y:number}|undefined>();
  return {chartProps:{onMouseMove:(st:{activeCoordinate?:{x:number;y:number}})=>{const c=st?.activeCoordinate;if(c)setPos({x:c.x,y:c.y})},onMouseLeave:()=>setPos(undefined)},
-  tipProps:{position:pos,allowEscapeViewBox:{x:true,y:true},isAnimationActive:false,wrapperStyle:{pointerEvents:'none' as const,zIndex:30}}};
+  tipProps:{...(pos ? {position:pos} : {}),allowEscapeViewBox:{x:true,y:true},isAnimationActive:false,wrapperStyle:{pointerEvents:'none' as const,zIndex:30}}};
 }
 export function SectionTitle({number,title,sub}:{number:string;title:string;sub?:string}) { return <div className="section-heading"><div><span className="section-number">{number}</span><h2>{title}</h2></div>{sub && <span>{sub}</span>}</div> }
 export function Metric({label,value,unit,detail,change,icon,tip}:{label:string;value:string;unit?:string;detail:string;change:string;icon:ReactNode;tip:string}) {
