@@ -17,13 +17,13 @@ export function PeriodPicker({ value, onApply }: { value: PeriodSelection; onApp
             <CalendarDays className="text-muted-foreground" /><span>{formatRange(value)}</span><ChevronDown className="period-chevron" />
           </Button>
         </PopoverTrigger>
-        <PopoverContent align="start" className="period-panel pointer-events-auto">
+        <PopoverContent align="start" collisionPadding={16} className="period-panel pointer-events-auto">
           <div className="period-body">
             <div className="period-modes" role="radiogroup" aria-label="Lama periode">
               {(['1', '3', '6'] as PeriodMode[]).map(m => (
-                <button key={m} type="button" role="radio" aria-checked={draft.mode === m} className={draft.mode === m ? 'active' : ''} onClick={() => setDraft(switchMode(draft, m))}>
+                <Button variant="ghost" key={m} type="button" role="radio" aria-checked={draft.mode === m} className={draft.mode === m ? 'active' : ''} onClick={() => setDraft(switchMode(draft, m))}>
                   {m} bulan{draft.mode === m && <Check size={16} />}
-                </button>
+                </Button>
               ))}
             </div>
             <div className="period-main">
@@ -33,12 +33,12 @@ export function PeriodPicker({ value, onApply }: { value: PeriodSelection; onApp
               </div>
               <div className="period-grid-box">
                 <div className="period-year"><strong>{draft.year}</strong><span>
-                  <button type="button" aria-label="Tahun sebelumnya" onClick={() => setDraft({ ...draft, year: draft.year - 1 })}><ChevronLeft size={18} /></button>
-                  <button type="button" aria-label="Tahun berikutnya" onClick={() => setDraft({ ...draft, year: draft.year + 1 })}><ChevronRight size={18} /></button>
+                  <Button variant="ghost" size="icon" type="button" aria-label="Tahun sebelumnya" title="Tahun sebelumnya" onClick={() => setDraft({ ...draft, year: draft.year - 1 })}><ChevronLeft size={18} /></Button>
+                  <Button variant="ghost" size="icon" type="button" aria-label="Tahun berikutnya" title="Tahun berikutnya" onClick={() => setDraft({ ...draft, year: draft.year + 1 })}><ChevronRight size={18} /></Button>
                 </span></div>
                 <div className={`period-slots slots-${draft.mode}`}>
                   {slotLabels(draft.mode).map((l, i) => (
-                    <button key={l} type="button" aria-pressed={draft.index === i} className={draft.index === i ? 'active' : ''} onClick={() => setDraft({ ...draft, index: i })}>{l}</button>
+                    <Button variant="ghost" key={l} type="button" aria-pressed={draft.index === i} className={draft.index === i ? 'active' : ''} onClick={() => setDraft({ ...draft, index: i })}>{l}</Button>
                   ))}
                 </div>
               </div>

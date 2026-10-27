@@ -17,3 +17,8 @@
 - [x] Uji invariansi sistem, breakdown kategori, Reset, unduhan, dan tampilan lintas ukuran.
 ## Integrasi RBKP KRIS iDRG
 - [x] Judul baru, tanda target ≥/≤, tab Indikator RBKP/KRIS/iDRG dengan data ilustrasi.
+
+## Revisi monitoring Transformasi JKN
+- [x] Sembunyikan tab analitik, bagian prioritas, dan filter jenis rujukan; rincian kategori hanya pada tracking.
+- [x] Perbaiki posisi tooltip, gaya filter periode, dan efek kartu sesuai rencana.
+- [x] Jalankan tes dan verifikasi penerapan, pembatalan, Reset periode, rincian, dan tampilan lintas ukuran.

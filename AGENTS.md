@@ -17,3 +17,4 @@
 - Referral-type filters affect only the five patient-service RBKP indicators; keep the four system indicators invariant and derive category output analytics from the same indicator rules to prevent conflicting figures.
 - Keep illustrative referral volume factors, facility output adjustments and CSV encoding in the dedicated referral analytics module so all analytics tabs and downloads share the same filter context.
 - Typography and radius tokens (`--font-*`, `--lh-*`, `--radius-card`, `--tooltip`) live in src/styles.css; the hidden /design-system route documents real tokens and is linked only from the footer, never the main tabs.
+- Keep calendar period calculations in a pure dashboard module and stage picker changes until Apply; this keeps date ranges consistent and Cancel non-mutating.
